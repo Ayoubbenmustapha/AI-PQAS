@@ -1,0 +1,105 @@
+---
+title: "AI-Powered Quality Assurance System (AI-PQAS)"
+author: "Ayoub Ben Mustapha"
+format:
+  html:
+    toc: true
+    embed-resources: true
+---
+## Who Am I ?
+My name is Ayoub Ben Mustapha. I hold a Bachelor's degree in Finance from
+IHEC Carthage, a leading public business school in Tunisia. I am currently
+pursuing a Master's in Data Science for Society and Business at Constructor
+University, a leading private university in Germany. I am interested in
+combining finance and data science to make AI more reliable for businesses.
+
+
+![Ayoub Ben Mustapha](Files/Photo.jpg){width=200px fig-align="center"}
+
+## Overview
+
+AI-PQAS is a proposed system that checks AI-generated outputs against
+source documents and flags doubtful cases for human review.
+
+```{r}
+# Correct values from four made-up invoices
+source_data <- data.frame(
+  id     = 1:4,
+  amount = c(120, 250.5, 90, 400),
+  date   = c("2026-01-05", "2026-01-09", "2026-02-01", "2026-02-12")
+)
+knitr::kable(source_data)
+```
+
+## Problem and Motivation
+
+AI outputs can contain wrong or missing information.
+
+```{r}
+# Simulated AI output with two deliberate errors
+ai_output <- source_data
+ai_output$amount[2] <- 205.5  # wrong amount
+ai_output$date[3]   <- NA     # missing date
+knitr::kable(ai_output)
+```
+
+## Method
+
+```{mermaid}
+flowchart LR
+  A[Source documents] --> B[First AI: generate output]
+  A --> C[AI-PQAS: check output]
+  B --> C
+  C -->|No issues| D[Verified output]
+  C -->|Flagged| E[Human review]
+```
+
+This demo uses simple matching rules.
+
+```{r}
+# TRUE if a value is present and matches the source
+matches <- function(ai, truth) !is.na(ai) & ai == truth
+
+# Flag an invoice if the amount or date fails
+flagged <- !(matches(ai_output$amount, source_data$amount) &
+             matches(ai_output$date, source_data$date))
+
+knitr::kable(data.frame(id = source_data$id, flagged))
+```
+
+## Evaluation Plan
+
+We measure precision (how many flags are real errors) and recall
+(how many real errors are found).
+
+```{r}
+# Invoices where we added errors
+has_error <- c(FALSE, TRUE, TRUE, FALSE)
+
+precision <- sum(flagged & has_error) / sum(flagged)
+recall    <- sum(flagged & has_error) / sum(has_error)
+review    <- mean(flagged)  # share sent to humans
+
+c(precision = precision, recall = recall, review = review)
+```
+
+## Limitations and Future Work
+
+This demo assumes the correct values are already known. A real system
+must check outputs against the documents themselves, for example
+using an LLM as a judge.
+
+## Milestones
+
+1. Prepare reference data
+2. Analyse AI-generated outputs
+3. Apply and evaluate AI-PQAS
+
+## Poster 
+Find here the poster provided during the meeting
+
+![Poster](Files/Poster.jpg){width=100%}
+
+## References
+
+- Gu, J. et al. (2026). Survey on LLM-as-a-Judge. *The Innovation*.
