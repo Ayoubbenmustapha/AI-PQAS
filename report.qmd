@@ -14,7 +14,7 @@ University, a leading private university in Germany. I am interested in
 combining finance and data science to make AI more reliable for businesses.
 
 
-![Ayoub Ben Mustapha](Files/Photo.jpg){width=200px fig-align="center"}
+![Ayoub Ben Mustapha](Files/Photo.jpg){width=100%}
 
 ## Overview
 
